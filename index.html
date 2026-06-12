@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎂</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fce4ec 0%, #fff3e0 30%, #e8f5e9 60%, #e3f2fd 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Floating decorations */
+        .confetti {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .confetti span {
+            position: absolute;
+            width: 10px; height: 10px;
+            background: #ff6b9d;
+            animation: fall linear infinite;
+            border-radius: 2px;
+        }
+        .confetti span:nth-child(2n) { background: #ffd93d; width: 8px; height: 14px; }
+        .confetti span:nth-child(3n) { background: #6c63ff; width: 12px; height: 8px; border-radius: 50%; }
+        .confetti span:nth-child(4n) { background: #4CAF50; width: 6px; height: 12px; }
+        .confetti span:nth-child(5n) { background: #FF9800; width: 10px; height: 10px; border-radius: 50%; }
+        
+        @keyframes fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0.3; }
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            position: relative;
+            z-index: 1;
+        }
+        .hero .cake { font-size: 80px; margin-bottom: 16px; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .hero h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 52px;
+            color: #e91e63;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 8px;
+        }
+        .hero .subtitle {
+            font-size: 18px;
+            color: #555;
+            font-weight: 300;
+        }
+        .hero .age-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #e91e63, #9c27b0);
+            color: #fff;
+            font-size: 24px;
+            font-weight: 700;
+            width: 60px; height: 60px;
+            line-height: 60px;
+            border-radius: 50%;
+            margin-top: 16px;
+            box-shadow: 0 4px 15px rgba(233,30,99,0.3);
+        }
+        
+        /* Album Container */
+        .album {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Timeline Style */
+        .timeline-section {
+            text-align: center;
+            margin: 40px 0 20px;
+        }
+        .timeline-section h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 32px;
+            color: #6c63ff;
+            margin-bottom: 8px;
+        }
+        .timeline-section p {
+            font-size: 14px;
+            color: #888;
+        }
+        
+        /* Photo Grid */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+        
+        .photo-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+        .photo-card:hover {
+            transform: translateY(-6px) rotate(1deg);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+        .photo-card:nth-child(even):hover { transform: translateY(-6px) rotate(-1deg); }
+        
+        .photo-card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            image-rendering: auto;
+        }
+        .photo-card .caption {
+            padding: 14px 16px;
+            text-align: center;
+        }
+        .photo-card .caption h4 {
+            font-size: 13px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .photo-card .caption p {
+            font-size: 11px;
+            color: #999;
+        }
+        
+        /* Feature photo - larger */
+        .photo-card.featured {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+        .photo-card.featured img { height: 400px; object-position: center top; }
+        
+        /* Message Section */
+        .message-section {
+            background: #fff;
+            border-radius: 24px;
+            padding: 40px;
+            margin: 40px auto;
+            max-width: 800px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+        .message-section .emoji { font-size: 48px; margin-bottom: 16px; }
+        .message-section h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 36px;
+            color: #e91e63;
+            margin-bottom: 16px;
+        }
+        .message-section p {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+            font-size: 12px;
+        }
+        .footer .hearts { font-size: 24px; margin-bottom: 8px; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 36px; }
+            .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .photo-card.featured { grid-column: span 2; }
+            .photo-card img { height: 220px; }
+            .photo-card.featured img { height: 280px; }
+        }
+        @media (max-width: 480px) {
+            .photo-grid { grid-template-columns: 1fr; }
+            .photo-card.featured { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Confetti -->
+    <div class="confetti" id="confetti"></div>
+    
+    <!-- Hero -->
+    <div class="hero">
+        <div class="cake">🎂</div>
+        <h1>Happy Birthday!</h1>
+        <div class="subtitle">A journey of love, laughter & little moments</div>
+        <div class="age-badge">3</div>
+    </div>
+    
+    <!-- Album -->
+    <div class="album">
+        
+        <!-- Section: Baby Days -->
+        <div class="timeline-section">
+            <h2>👶 Baby Days</h2>
+            <p>The beginning of everything beautiful</p>
+        </div>
+        
+        <div class="photo-grid">
+            <div class="photo-card">
+                <img src="1.jpeg" alt="With Grandpa" onerror="this.style.background='linear-gradient(135deg,#fce4ec,#f8bbd0)';this.style.height='320px';">
+                <div class="caption"><h4>With Nisa 💕</h4><p>Cozy cuddles</p></div>
+            </div>
+            <div class="photo-card">
+                <img src="2.jpeg" alt="With Mommy" onerror="this.style.background='linear-gradient(135deg,#e8f5e9,#c8e6c9)';this.style.height='320px';">
+                <div class="caption"><h4>With Aapa 🤱</h4><p>First blessings</p></div>
+            </div>
+            <div class="photo-card">
+                <img src="3.jpeg" alt="With Daddy" onerror="this.style.background='linear-gradient(135deg,#e3f2fd,#bbdefb)';this.style.height='320px';">
+                <div class="caption"><h4>With Daddy 💪</h4><p>Adventure ready!</p></div>
+            </div>
+            <div class="photo-card">
+                <img src="5.jpeg" alt="Garden time" onerror="this.style.background='linear-gradient(135deg,#e8f5e9,#a5d6a7)';this.style.height='320px';">
+                <div class="caption"><h4>Grandma's Love 👵</h4><p>Among the flowers</p></div>
+            </div>
+            <div class="photo-card">
+                <img src="7.jpeg" alt="With Grandma" onerror="this.style.background='linear-gradient(135deg,#fff3e0,#ffe0b2)';this.style.height='320px';">
+                <div class="caption"><h4>With Parents 👨‍👩‍👧</h4><p>Safe in their arms</p></div>
+            </div>
+        </div>
+        
+        <!-- Section: Growing Up -->
+        <div class="timeline-section">
+            <h2>🌟 Growing Up</h2>
+            <p>Every day a new adventure</p>
+        </div>
+        
+        <div class="photo-grid">
+            <div class="photo-card featured">
+                <img src="4.jpeg" alt="Dhanush Dada" style="object-position: center center; height: 420px;" onerror="this.style.background='linear-gradient(135deg,#fff9c4,#fff176)';this.style.height='400px';">
+                <div class="caption"><h4>Dhanush Dada 🏖️</h4><p>Sand between tiny toes</p></div>
+            </div>
+            <div class="photo-card">
+                <img src="6.jpeg" alt="Ice cream time" onerror="this.style.background='linear-gradient(135deg,#e3f2fd,#90caf9)';this.style.height='320px';">
+                <div class="caption"><h4>Ice Cream Time 🍦</h4><p>Sweet treats!</p></div>
+            </div>
+            <div class="photo-card">
+                <img src="4.1.jpeg" alt="School ready" onerror="this.style.background='linear-gradient(135deg,#ffebee,#ef9a9a)';this.style.height='320px';">
+                <div class="caption"><h4>Little Princess 👑</h4><p>Traditional beauty</p></div>
+            </div>
+            <div class="photo-card">
+                <img src="11.jpeg" alt="Sitting pretty" onerror="this.style.background='linear-gradient(135deg,#fce4ec,#f48fb1)';this.style.height='320px';">
+                <div class="caption"><h4>All Smiles 😊</h4><p>That curly hair!</p></div>
+            </div>
+        </div>
+        
+        <!-- Section: Little Star -->
+        <div class="timeline-section">
+            <h2>⭐ Our Little Star</h2>
+            <p>Shining brighter every day</p>
+        </div>
+        
+        <div class="photo-grid">
+            <div class="photo-card">
+                <img src="8.jpeg" alt="Fashionista" onerror="this.style.background='linear-gradient(135deg,#fce4ec,#f8bbd0)';this.style.height='320px';">
+                <div class="caption"><h4>Little Fashionista 😎</h4><p>Style queen!</p></div>
+            </div>
+            <div class="photo-card featured">
+                <img src="10.jpeg" alt="Family" style="object-position: center 20%;" onerror="this.style.background='linear-gradient(135deg,#e8eaf6,#9fa8da)';this.style.height='400px';">
+                <div class="caption"><h4>Family Love 👨‍👩‍👧</h4><p>Together is the best place to be</p></div>
+            </div>
+            <div class="photo-card">
+                <img src="9.jpeg" alt="Princess" onerror="this.style.background='linear-gradient(135deg,#ede7f6,#ce93d8)';this.style.height='320px';">
+                <div class="caption"><h4>School Ready! 🎒</h4><p>Big girl energy</p></div>
+            </div>
+            <div class="photo-card">
+                <img src="5.1.jpeg" alt="Playtime" onerror="this.style.background='linear-gradient(135deg,#e8f5e9,#a5d6a7)';this.style.height='320px';">
+                <div class="caption"><h4>Playtime 🧸</h4><p>Imagination at work</p></div>
+            </div>
+            <div class="photo-card">
+                <img src="6.1.jpeg" alt="Traditional" style="object-position: center center; height: 380px;" onerror="this.style.background='linear-gradient(135deg,#fff3e0,#ffcc02)';this.style.height='320px';">
+                <div class="caption"><h4>Festival Ready 🪔</h4><p>Beautiful in traditional wear</p></div>
+            </div>
+        </div>
+        
+        <!-- Birthday Message -->
+        <div class="message-section">
+            <div class="emoji">🎈🎉🎂</div>
+            <h2>Happy Birthday, Little One!</h2>
+            <p>
+                From a tiny baby in pink to a bold, bright, beautiful little girl — watching you grow has been the greatest joy. 
+                Every smile, every laugh, every new word fills our hearts with love. 
+                May this year bring you endless adventures, giggles, ice cream, and all the happiness in the world.
+                <br><br>
+                We love you to the moon and back! 🌙✨
+            </p>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        <div class="hearts">💖💖💖</div>
+        <p>Made with love | A journey from baby to big girl</p>
+    </div>
+    
+    <script>
+    // Generate confetti
+    const confettiContainer = document.getElementById('confetti');
+    for (let i = 0; i < 40; i++) {
+        const span = document.createElement('span');
+        span.style.left = Math.random() * 100 + '%';
+        span.style.animationDuration = (Math.random() * 5 + 5) + 's';
+        span.style.animationDelay = Math.random() * 8 + 's';
+        confettiContainer.appendChild(span);
+    }
+    </script>
+</body>
+</html>
